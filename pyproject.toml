@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "rulegen"
+version = "1.0.0"
+description = "Analyze codebases and auto-generate AI coding rules for Claude Code, Cursor, Codex, and more"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "JSLEEKR", email = "93jslee@gmail.com"}
+]
+keywords = ["ai", "coding-rules", "claude", "cursor", "codex", "developer-tools", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+rulegen = "rulegen.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/JSLEEKR/rulegen"
+Repository = "https://github.com/JSLEEKR/rulegen"
+Issues = "https://github.com/JSLEEKR/rulegen/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["rulegen*"]
