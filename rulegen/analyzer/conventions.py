@@ -22,6 +22,8 @@ def _detect_naming_style(names: list[str]) -> Optional[str]:
     kebab = 0
 
     for name in names:
+        if not name:
+            continue
         if "_" in name and name == name.lower():
             snake += 1
         elif name[0].islower() and any(c.isupper() for c in name[1:]):
@@ -77,7 +79,11 @@ def _detect_indent(lines: list[str]) -> tuple[Optional[str], Optional[int]]:
     if not any(common_sizes.values()):
         return "spaces", 4
 
-    indent_size = max(common_sizes, key=lambda k: common_sizes[k])
+    # When scores are tied (e.g., 4-space code scores equally for 2 and 4),
+    # prefer the larger indent size since smaller sizes are always divisors
+    max_score = max(common_sizes.values())
+    candidates = [s for s, c in common_sizes.items() if c == max_score]
+    indent_size = max(candidates)
     return "spaces", indent_size
 
 

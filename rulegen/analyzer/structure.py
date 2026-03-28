@@ -108,7 +108,6 @@ class StructureAnalyzer(BaseAnalyzer):
 
         for entry in entries:
             if not entry.is_dir():
-                total_files += 1
                 continue
 
             name = entry.name
