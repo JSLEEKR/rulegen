@@ -1,0 +1,9 @@
+{
+  "name": "rulegen",
+  "description": "Auto-generate AI coding rules (CLAUDE.md, .cursorrules, codex.md) from any codebase",
+  "version": "1.0.0",
+  "author": { "name": "JSLEEKR" },
+  "repository": "https://github.com/JSLEEKR/rulegen",
+  "license": "MIT",
+  "keywords": ["ai-coding", "rules", "claude-code", "cursor", "codex"]
+}
